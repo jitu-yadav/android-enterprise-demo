@@ -19,17 +19,18 @@ I use it in interviews to show the patterns used in enterprise Android apps: **C
 
 ## Run in Android Studio
 
-1. Use Android Studio **Ladybug (2024.2) or newer** with **JDK 17** (the bundled JBR is fine).
-2. Open the project with **File > Open** and select this folder. Android Studio reads `gradle/wrapper/gradle-wrapper.properties` and downloads Gradle 8.11.1.
+1. Use Android Studio **Rabbit 2 (2026.2.2) or newer** with **JDK 17** (the bundled JBR is fine) and install the Android 17 (API 37) SDK.
+2. Open the project with **File > Open** and select this folder. Android Studio reads `gradle/wrapper/gradle-wrapper.properties` and downloads Gradle 9.6.0.
 3. Wait for Gradle sync, then run the **app** configuration on an emulator or device (API 24+).
 
-> The Gradle wrapper scripts (`gradlew`, `gradlew.bat`, `gradle-wrapper.jar`) aren't committed yet. To build from the command line, run `gradle wrapper --gradle-version 8.11.1` once (or use **Gradle > Tasks > build setup > wrapper** in Android Studio) and commit the generated files.
+The app compiles and targets Android 17 (API 37), exceeding [Google Play's current target API requirement](https://support.google.com/googleplay/android-developer/answer/11926878). Publishing also requires a signed release bundle and compliance with applicable Play policies and declarations.
 
-Command-line tasks after you generate the wrapper:
+Command-line tasks:
 ```bash
 ./gradlew assembleDebug          # build APK
 ./gradlew testDebugUnitTest      # JVM unit tests
 ./gradlew connectedDebugAndroidTest  # Compose UI tests (needs emulator)
+./gradlew bundleRelease          # unsigned release bundle; sign before publishing
 ```
 
 ## Project structure
