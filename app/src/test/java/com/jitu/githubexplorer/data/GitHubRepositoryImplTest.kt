@@ -6,6 +6,7 @@ import com.jitu.githubexplorer.data.remote.GitHubApi
 import com.jitu.githubexplorer.data.repository.GitHubRepositoryImpl
 import com.jitu.githubexplorer.testutil.TestData
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestDispatcher
 import kotlinx.coroutines.test.runTest
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
@@ -22,12 +23,12 @@ class GitHubRepositoryImplTest {
 
     private val api: GitHubApi = mock()
 
-    private fun TestScopeRepo(dispatcher: StandardTestDispatcher) = GitHubRepositoryImpl(api, dispatcher)
+    private fun repositoryWith(dispatcher: TestDispatcher) = GitHubRepositoryImpl(api, dispatcher)
 
     @Test
     fun `maps dto to domain on success`() = runTest {
         whenever(api.getUserRepos(any(), any(), any())).thenReturn(listOf(TestData.repoDto(1, "a")))
-        val repository = TestScopeRepo(StandardTestDispatcher(testScheduler))
+        val repository = repositoryWith(StandardTestDispatcher(testScheduler))
 
         val result = repository.getUserRepos("google")
 
@@ -40,7 +41,7 @@ class GitHubRepositoryImplTest {
     @Test
     fun `maps IOException to Network error`() = runTest {
         whenever(api.getUserRepos(any(), any(), any())).doAnswer { throw IOException("offline") }
-        val repository = TestScopeRepo(StandardTestDispatcher(testScheduler))
+        val repository = repositoryWith(StandardTestDispatcher(testScheduler))
 
         assertEquals(AppResult.Error(AppError.Network), repository.getUserRepos("google"))
     }
@@ -48,7 +49,7 @@ class GitHubRepositoryImplTest {
     @Test
     fun `maps HTTP 404 to NotFound error`() = runTest {
         whenever(api.getRepo(any(), any())).doAnswer { throw httpException(404) }
-        val repository = TestScopeRepo(StandardTestDispatcher(testScheduler))
+        val repository = repositoryWith(StandardTestDispatcher(testScheduler))
 
         assertEquals(AppResult.Error(AppError.NotFound), repository.getRepo("google", "x"))
     }
@@ -56,7 +57,7 @@ class GitHubRepositoryImplTest {
     @Test
     fun `maps HTTP 403 to RateLimited error`() = runTest {
         whenever(api.getUserRepos(any(), any(), any())).doAnswer { throw httpException(403) }
-        val repository = TestScopeRepo(StandardTestDispatcher(testScheduler))
+        val repository = repositoryWith(StandardTestDispatcher(testScheduler))
 
         assertEquals(AppResult.Error(AppError.RateLimited), repository.getUserRepos("google"))
     }
