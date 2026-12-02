@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">GitHub Explorer</string>
+    <string name="search_hint">GitHub username</string>
+    <string name="search">Search</string>
+    <string name="retry">Retry</string>
+    <string name="back">Back</string>
+    <string name="empty_repos">No public repositories found.</string>
+    <string name="repo_detail_title">Repository</string>
+    <string name="stars">Stars</string>
+    <string name="forks">Forks</string>
+    <string name="open_issues">Open issues</string>
+    <string name="language">Language</string>
+    <string name="no_description">No description provided.</string>
+    <string name="error_network">No internet connection. Please check your network.</string>
+    <string name="error_not_found">User or repository not found.</string>
+    <string name="error_rate_limited">GitHub API rate limit exceeded. Try again later.</string>
+    <string name="error_server">Server error. Please try again.</string>
+    <string name="error_unknown">Something went wrong.</string>
+    <string name="error_empty_query">Please enter a username.</string>
+</resources>
